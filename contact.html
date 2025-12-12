@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Joseph Komba Web Development</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/normalize.css">
+    
+    <style>
+        /* Specific styling for the form elements */
+        form {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: var(--color-white);
+            border: 1px solid var(--color-border-gray);
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="email"], textarea {
+            width: 95%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        button {
+            background-color: var(--color-dark-blue);
+            color: var(--color-white);
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            text-transform: uppercase;
+        }
+        button:hover {
+            background-color: #3C5082;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="assets/images/banner_header.png" alt="A clean, abstract design representing a website banner, 150 pixels tall.">
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="portfolio.html">About</a></li>
+            <li><a href="gallery.html">Gallery</a></li> 
+            <li class="dropdown">
+                <a href="#">Services</a>
+                <div class="dropdown-content">
+                    <a href="webdesign.html">Web Design</a>
+                    <a href="seo.html">SEO</a>
+                    <a href="maintenance.html">Maintenance</a>
+                </div>
+            </li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="content-container">
+            <h1>Get In Touch</h1>
+            
+            <img src="assets/images/contact_icon.png" alt="A stylized icon representing communication and connection." title="Contact Us">
+            
+            <h3>Let's Discuss Your Next Web Project</h3>
+            <p>I am available for freelance projects, collaborations, and new opportunities. Please fill out the form below with your inquiry, and I will respond within 48 hours. I look forward to hearing from you!</p>
+
+            <form action="mailto:studentname@example.com" method="post" enctype="text/plain" onsubmit="return handleFormSubmit()">
+                <label for="name">Your Name:</label>
+                <input type="text" name="name" id="name" required>
+
+                <label for="email">Your Email Address:</label>
+                <input type="email" name="email" id="email" required>
+
+                <label for="comments">Comments / Inquiry:</label>
+                <textarea name="comments" id="comments"></textarea>
+
+                <button type="submit">Send Inquiry</button>
+            </form>
+        </section>
+    </main>
+    
+    <script>
+        // Q14: Embedded JavaScript for simple form handling/feedback
+        function handleFormSubmit() {
+            alert("Thank you for your submission! This form is simulated to send an email. Please substitute 'studentname@example.com' with your actual email in the action attribute for a functional mailto link.");
+            return true; 
+        }
+    </script>
+
+    <footer>
+        <p>&copy; 2025 Joseph Komba | Web Developer Portfolio | Built using HTML5 and CSS3 Standards</p>
+    </footer>
+</body>
+</html>

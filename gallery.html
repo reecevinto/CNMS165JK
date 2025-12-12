@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/normalize.css">
+
+    <style>
+        .gallery-container {
+            width: 80%;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        /* Carousel Specific Styling */
+        .carousel {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: 800px; /* Max width for the carousel frame */
+            margin: 20px auto;
+            border: 2px solid var(--color-dark-blue);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .carousel-slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            flex-direction: column;
+            background-color: var(--color-white);
+        }
+
+        .slide img {
+            max-width: 90%;
+            height: auto;
+            border: 1px solid var(--color-border-gray);
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+
+        /* Navigation Arrows */
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            margin-top: -22px;
+            color: var(--color-dark-blue);
+            font-weight: bold;
+            font-size: 24px;
+            transition: 0.6s ease;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+
+        .next {
+            right: 0;
+            border-radius: 3px 0 0 3px;
+        }
+
+        .prev:hover, .next:hover {
+            background-color: var(--color-hover-cyan);
+            color: var(--color-dark-blue);
+        }
+        
+        .slide-caption {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: var(--color-dark-blue);
+        }
+
+        /* Media Query Adjustments for Gallery Page */
+        @media screen and (max-width: 768px) {
+            .gallery-container {
+                width: 95%;
+            }
+            .slide {
+                padding: 15px;
+            }
+            .prev, .next {
+                font-size: 18px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="assets/images/banner_header.png" alt="Abstract web banner background for the gallery page.">
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="portfolio.html">About</a></li>
+            <li><a href="gallery.html">Gallery</a></li> 
+            <li class="dropdown">
+                <a href="#">Services</a>
+                <div class="dropdown-content">
+                    <a href="webdesign.html">Web Design</a>
+                    <a href="seo.html">SEO</a>
+                    <a href="maintenance.html">Maintenance</a>
+                </div>
+            </li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="gallery-container">
+            <h1>Creative Project Showcase</h1>
+            <p>Explore a selection of my best work focusing on responsive design, clean code, and user experience.</p>
+            
+            <div class="carousel">
+                <div class="carousel-slides">
+                    
+                    <div class="slide">
+                        <img src="assets/images/project_thumbnail_a.png" alt="Mockup of a clean, responsive website design." title="Responsive Design Project A">
+                        <div class="slide-caption">Project Alpha: Responsive Website Mockup</div>
+                    </div>
+                    
+                    <div class="slide">
+                        <img src="assets/images/project_thumbnail_b.png" alt="Mockup of a website design focused on accessibility and UX." title="Accessibility Focused Project B">
+                        <div class="slide-caption">Project Beta: Accessibility-Focused UI/UX</div>
+                    </div>
+                    
+                    <div class="slide">
+                        <img src="assets/images/design_blueprint.png" alt="Web design blueprint showing structural planning." title="Web Design Blueprints">
+                        <div class="slide-caption">Web Design Service: Structural Planning</div>
+                    </div>
+
+                    <div class="slide">
+                        <img src="assets/images/contact_icon.png" alt="Icon symbolizing communication and networking." title="Contact Communication Graphic">
+                        <div class="slide-caption">Client Communication Graphic Example</div>
+                    </div>
+
+                </div>
+                
+                <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+                <a class="next" onclick="plusSlides(1)">&#10095;</a>
+            </div>
+
+            <p style="margin-top: 30px;">Click the arrows to navigate through the project slides.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Joseph Komba | Web Developer Portfolio | Built using HTML5 and CSS3 Standards</p>
+    </footer>
+
+    <script>
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        // Next/previous controls
+        function plusSlides(n) {
+          showSlides(slideIndex += n);
+        }
+
+        function showSlides(n) {
+          let i;
+          let slides = document.getElementsByClassName("slide");
+          
+          // Loop back to the first slide
+          if (n > slides.length) {slideIndex = 1}
+          
+          // Loop back to the last slide
+          if (n < 1) {slideIndex = slides.length}
+          
+          // Hide all slides
+          for (i = 0; i < slides.length; i++) {
+            slides[i].style.transform = "translateX(-" + (slideIndex - 1) * 100 + "%)";
+          }
+        }
+        
+        // Initial setup to place the slides correctly
+        // The CSS transition handles the smooth movement.
+        function showSlides(n) {
+          let i;
+          let slides = document.getElementsByClassName("carousel-slides")[0];
+          let slideElements = document.getElementsByClassName("slide").length;
+
+          if (n > slideElements) { slideIndex = 1 }
+          if (n < 1) { slideIndex = slideElements }
+          
+          slides.style.transform = `translateX(-${(slideIndex - 1) * 100}%)`;
+        }
+    </script>
+</body>
+</html>
